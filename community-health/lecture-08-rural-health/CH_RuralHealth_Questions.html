@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rural Health — أسئلة البنك</title>
+<style>
+body{font-family:'Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;background:#faf6ee;margin:0;padding:16px;color:#111}
+.wrap{max-width:860px;margin:auto}
+.head{background:#111;color:#fff;border-radius:18px;padding:26px;text-align:center}
+.head h1{margin:0;font-size:32px;letter-spacing:1px}
+.badge{display:inline-block;background:#e8a317;color:#111;font-weight:bold;border-radius:999px;padding:4px 18px;margin-top:10px}
+.score{position:sticky;top:10px;background:#fff;border:2px solid #e8a317;border-radius:14px;padding:12px;text-align:center;font-weight:bold;margin:16px 0;z-index:5}
+.bar{height:10px;background:#f0e4c8;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:#e8a317;transition:width .3s}
+.q{background:#fff;border:2px solid #e5d7bf;border-radius:16px;padding:20px;margin:16px 0}
+.q h3{margin:0 0 14px;font-size:18px;line-height:1.6;direction:ltr;text-align:left}
+.q .tag{color:#8a6d1f;font-weight:bold;font-size:14px}
+.opt{display:block;width:100%;text-align:left;direction:ltr;background:#fffbf2;border:2px solid #e5d7bf;border-radius:12px;padding:12px 16px;margin:8px 0;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover{border-color:#e8a317}.opt.right{background:#e2f5e4;border-color:#2e9e4f}.opt.wrong{background:#fde3e3;border-color:#d33}
+.opt:disabled{cursor:default;opacity:.95}
+.exp-en{display:block;direction:ltr;text-align:left}
+.exp-ar{display:block;direction:rtl;text-align:right;font-size:.82em;line-height:1.7;margin-top:4px;opacity:.88}
+.exp{display:none;margin-top:12px;background:#fff7e0;border-right:5px solid #e8a317;border-radius:10px;padding:12px 16px;line-height:1.8}
+.show{display:block}
+</style></head><body><div class="wrap">
+<div class="head"><h1>Rural Health</h1>
+<div>أسئلة بنك صحة مجتمع المدققة — صحة الريف</div>
+<span class="badge">4 اختيار من متعدد + 4 صح وغلط — بترتيب مختلف عن البنك</span></div>
+<div class="score" id="score">النتيجة: 0 / 8 — جاوبت 0 من 8<div class="bar"><i id="barfill"></i></div></div>
+<div id="app"></div>
+</div>
+<script>
+const DATA=[{"q": "Parasitic diseases are not common in rural areas.", "opts": ["True", "False"], "ans": 1, "exp": "False. Parasitic diseases are part of the high morbidity in rural areas, including bilharziasis, schistosomiasis, ancylostomiasis, ascariasis, malaria and amoebiasis (Book p. 74).\n@@AR@@\nغلط. الـ Parasitic diseases جزء من High morbidity في الـ Rural areas، ومنها Bilharziasis وSchistosomiasis وAncylostomiasis وAscariasis وMalaria وAmoebiasis (الكتاب ص74).", "type": "TF"}, {"q": "The role of community health nursing in rural communities includes:", "opts": ["Health teaching on agriculture", "Health teaching on sanitation", "Health teaching on accessibility", "Health teaching on vocation"], "ans": 1, "exp": "The community health nurse is a health educator providing health education on health promotion and other health-related topics (Book p. 81), and environmental sanitation services cover water, food sanitation and sewage disposal (Book p. 78), so health teaching on sanitation is the role listed. Agriculture, accessibility and vocation are not listed as teaching topics in the lecture.\n@@AR@@\nالـ Community health nurse دورها Health educator بتقدم Health education عن Health promotion وموضوعات صحية تانية (الكتاب ص81)، وEnvironmental sanitation services تشمل الماء وFood sanitation وSewage disposal (الكتاب ص78)، فالـ Health teaching on sanitation هو الدور المذكور. أما Agriculture وAccessibility وVocation فمش موضوعات تعليم مذكورة في المحاضرة.", "type": "MCQ"}, {"q": "Female genital mutilation exemplifies rural fatalism.", "opts": ["True", "False"], "ans": 1, "exp": "False. Female circumcision is the book's example of traditions and customs, while fatalism is the belief that whatever happens comes from a supernatural power (Book p. 76). FGM is also a risk for adolescent females aged 9-13 years, leading to hemorrhage, shock and infection (Book p. 77).\n@@AR@@\nغلط. الـ Female circumcision مثال الكتاب على Traditions and customs، أما Fatalism فهو الاعتقاد إن كل اللي بيحصل جاي من Supernatural power (الكتاب ص76). والختان كمان خطر على المراهقات من 9 ل13 سنة وبيؤدي لـ Hemorrhage وShock وInfection (الكتاب ص77).", "type": "TF"}, {"q": "Rural people have intimate relationships with each other more than urban people.", "opts": ["True", "False"], "ans": 0, "exp": "True. Rural families are bound more closely socially and geographically, interactions are informal, and there is a preference for interacting with locals (Book p. 73).\n@@AR@@\nصح. الـ Rural families مترابطة أكتر Socially وGeographically، والتفاعلات Informal، وفيه Preference for interacting with locals (الكتاب ص73).", "type": "TF"}, {"q": "______ are considered among the outreach programs in the rural community.", "opts": ["Equipped mobile units", "Outpatient clinics", "Emergency services", "Dental care services"], "ans": 0, "exp": "Outreach programs include home visits, such as immunization campaigns, and equipped mobile units, such as family planning and antenatal care (Book p. 79). Outpatient clinics, emergency services and dental care are preventive or curative services, not outreach programs (Book p. 78).\n@@AR@@\nالـ Outreach programs تشمل Home visits زي Immunization campaigns، وEquipped mobile units زي Family planning وAntenatal care (الكتاب ص79). أما Outpatient clinics وEmergency services وDental care فهي خدمات وقائية أو علاجية مش Outreach (الكتاب ص78).", "type": "MCQ"}, {"q": "Rural lifestyle characteristics include:", "opts": ["Service utilization", "Resource availability", "Maintaining confidentiality", "Preference for interacting with locals"], "ans": 3, "exp": "Preference for interacting with locals is one of the characteristics of rural life (Book p. 73). The opposite of maintaining confidentiality is characteristic, because familiarity among residents creates challenges in maintaining confidentiality (Book p. 73).\n@@AR@@\nالـ Preference for interacting with locals من Characteristics of rural life (الكتاب ص73). أما Maintaining confidentiality فعكسها هو الخاصية، لأن معرفة السكان لبعضهم بتخلق Challenges in maintaining confidentiality (الكتاب ص73).", "type": "MCQ"}, {"q": "One of the most common problems in the rural areas is:", "opts": ["Improper sewage disposal", "Proper sewage disposal", "Provision of health education", "Provision of water supply"], "ans": 0, "exp": "Poor sewage and refuse disposal is listed among the environmental problems of the rural community, together with poor water supply and poor food sanitation (Book p. 76). The other options describe proper services, not problems.\n@@AR@@\nالـ Poor sewage and refuse disposal مذكورة ضمن Environmental problems في الـ Rural community، مع Poor water supply وPoor food sanitation (الكتاب ص76). وباقي الاختيارات خدمات سليمة مش مشكلات.", "type": "MCQ"}, {"q": "Rural areas are higher density populated than urban areas.", "opts": ["True", "False"], "ans": 1, "exp": "False. A rural community has less than 20,000 residents or fewer than 99 persons per square mile, so its population density is lower, not higher, than an urban area (Book p. 73).\n@@AR@@\nغلط. الـ Rural community سكانها أقل من 20,000 residents أو أقل من 99 person per square mile، يعني الكثافة السكانية أقل من الـ Urban مش أعلى (الكتاب ص73).", "type": "TF"}];
+let score=0,answered=0;
+const app=document.getElementById('app');
+DATA.forEach((q,qi)=>{
+  const card=document.createElement('div');card.className='q';
+  const h=document.createElement('h3');
+  h.innerHTML='<span class="tag">'+(qi+1)+' · '+(q.type==='TF'?'صح / غلط':'اختيار من متعدد')+'</span><br>';
+  h.appendChild(document.createTextNode(q.q));card.appendChild(h);
+  const exp=document.createElement('div');exp.className='exp';
+  q.opts.forEach((o,oi)=>{
+    const b=document.createElement('button');b.className='opt';b.textContent='ABCD'[oi]+'. '+o;
+    b.onclick=()=>{
+      card.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+      card.querySelectorAll('.opt')[q.ans].classList.add('right');
+      if(oi===q.ans)score++;else b.classList.add('wrong');
+      answered++;
+      exp.textContent='';var _ep=q.exp.split('\n@@AR@@\n');var _en=document.createElement('span');_en.className='exp-en';_en.textContent=(oi===q.ans?'صح ✓ ':'غلط ✗ الإجابة الصح: '+'ABCD'[q.ans]+'. ')+_ep[0];exp.appendChild(_en);if(_ep[1]){var _ar=document.createElement('span');_ar.className='exp-ar';_ar.textContent=_ep.slice(1).join('\n@@AR@@\n');exp.appendChild(_ar);}
+      exp.classList.add('show');
+      document.getElementById('score').firstChild.textContent='النتيجة: '+score+' / '+DATA.length+' — جاوبت '+answered+' من '+DATA.length;
+      document.getElementById('barfill').style.width=(answered/DATA.length*100)+'%';
+    };
+    card.appendChild(b);
+  });
+  card.appendChild(exp);app.appendChild(card);
+});
+</script></body></html>
