@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health Promotion — أسئلة البنك</title>
+<style>
+body{font-family:'Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;background:#faf6ee;margin:0;padding:16px;color:#111}
+.wrap{max-width:860px;margin:auto}
+.head{background:#111;color:#fff;border-radius:18px;padding:26px;text-align:center}
+.head h1{margin:0;font-size:32px;letter-spacing:1px}
+.badge{display:inline-block;background:#e8a317;color:#111;font-weight:bold;border-radius:999px;padding:4px 18px;margin-top:10px}
+.score{position:sticky;top:10px;background:#fff;border:2px solid #e8a317;border-radius:14px;padding:12px;text-align:center;font-weight:bold;margin:16px 0;z-index:5}
+.bar{height:10px;background:#f0e4c8;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:#e8a317;transition:width .3s}
+.q{background:#fff;border:2px solid #e5d7bf;border-radius:16px;padding:20px;margin:16px 0}
+.q h3{margin:0 0 14px;font-size:18px;line-height:1.6;direction:ltr;text-align:left}
+.q .tag{color:#8a6d1f;font-weight:bold;font-size:14px}
+.opt{display:block;width:100%;text-align:left;direction:ltr;background:#fffbf2;border:2px solid #e5d7bf;border-radius:12px;padding:12px 16px;margin:8px 0;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover{border-color:#e8a317}.opt.right{background:#e2f5e4;border-color:#2e9e4f}.opt.wrong{background:#fde3e3;border-color:#d33}
+.opt:disabled{cursor:default;opacity:.95}
+.exp-en{display:block;direction:ltr;text-align:left}
+.exp-ar{display:block;direction:rtl;text-align:right;font-size:.82em;line-height:1.7;margin-top:4px;opacity:.88}
+.exp{display:none;margin-top:12px;background:#fff7e0;border-right:5px solid #e8a317;border-radius:10px;padding:12px 16px;line-height:1.8}
+.show{display:block}
+</style></head><body><div class="wrap">
+<div class="head"><h1>Health Promotion</h1>
+<div>أسئلة بنك صحة مجتمع المدققة — تعزيز الصحة</div>
+<span class="badge">7 اختيار من متعدد + 4 صح وغلط — بترتيب مختلف عن البنك</span></div>
+<div class="score" id="score">النتيجة: 0 / 11 — جاوبت 0 من 11<div class="bar"><i id="barfill"></i></div></div>
+<div id="app"></div>
+</div>
+<script>
+const DATA=[{"q": "Primary prevention for health promotion of the community includes:", "opts": ["Stopping the disease progress", "Limiting the chance for disability", "Decreasing the span of healthy life", "Providing genetic counselling"], "ans": 3, "exp": "Genetic counseling is listed under health promotion interventions within primary prevention (Book p.121), which precedes disease. Stopping disease progress and limiting disability belong to secondary prevention (Book pp.120-122).\n@@AR@@\nالـGenetic counseling مدرج ضمن تدخلات Health promotion داخل Primary prevention (الكتاب ص121) اللي بيسبق المرض. أما إيقاف تقدم المرض والحد من الإعاقة فمن Secondary prevention (الكتاب ص120-122).", "type": "MCQ"}, {"q": "A person working as a health educator uses an approach that views health as related to:", "opts": ["Pathological processes", "Behavioural change", "Health screening", "Minimising complications"], "ans": 1, "exp": "The focus of health promotion is on changing patterns of behavior to promote health rather than simply to avoid illness (Book p.118), and the doctor's behavior change approach uses communication, education and motivation to change behavior.\n@@AR@@\nتركيز Health promotion على تغيير Patterns of behavior لتعزيز الصحة مش مجرد تجنب المرض (الكتاب ص118)، ومدخل Behavior change عند الدكتورة بيستخدم Communication وEducation وMotivation لتغيير السلوك.", "type": "MCQ"}, {"q": "Socioeconomic development is one of the health promotion and maintenance measures.", "opts": ["False", "True"], "ans": 1, "exp": "True. Health and social wellbeing are determined by factors outside the health system, including socioeconomic conditions, and health promotion is a social project requiring political responsibility and integration of government and interest groups (Book pp.117, 119).\n@@AR@@\nصح. الصحة والرفاه الاجتماعي بيتحددوا بعوامل خارج النظام الصحي منها Socioeconomic conditions، وHealth promotion مشروع اجتماعي محتاج مسؤولية سياسية وتكامل الحكومة وجماعات المصالح (الكتاب ص117 و119).", "type": "TF"}, {"q": "______ is the process of helping someone improve well-being and reach maximum human potential.", "opts": ["Health promotion", "Wellness", "Health", "Optimal health"], "ans": 0, "exp": "Health promotion is the process of assisting a person to enhance their well-being and maximize their human potential (Book p.118). Wellness is the process of moving toward integration of human functioning (Book p.117).\n@@AR@@\nالـHealth promotion عملية مساعدة الشخص يعزز Well-being ويعظّم Human potential (الكتاب ص118). أما Wellness فعملية التحرك نحو تكامل الأداء الإنساني (الكتاب ص117).", "type": "MCQ"}, {"q": "______ is the process of moving toward integration of human functioning, the maximization of human potential.", "opts": ["Health promotion", "Wellness", "Health", "Optimal health"], "ans": 1, "exp": "This is the book's exact definition of wellness (Book p.117). Health is a positive concept emphasizing social and personal resources and physical capacities, and optimal health is a balance of physical, social and intellectual health (Book p.117).\n@@AR@@\nده تعريف الكتاب الحرفي للـWellness (الكتاب ص117). أما Health فمفهوم إيجابي يؤكد الموارد الاجتماعية والشخصية والقدرات الجسدية، وOptimal health توازن الصحة الجسدية والاجتماعية والعقلية (الكتاب ص117).", "type": "MCQ"}, {"q": "Health promotion is the first level of contact of an individual with the health care system.", "opts": ["True", "False"], "ans": 1, "exp": "False. Health promotion is the process of enabling people to increase control over and improve their health, the science and art of helping people change their lifestyle toward optimal health (Book p.118). Most of its activities are offered within primary health care settings (Book p.119), but it is not defined as the first level of contact.\n@@AR@@\nغلط. Health promotion عملية تمكين الناس يزودوا سيطرتهم على صحتهم ويحسنوها، وعلم وفن مساعدتهم يغيروا Lifestyle نحو Optimal health (الكتاب ص118). وأغلب أنشطته بتتقدم داخل Primary health care setting (الكتاب ص119)، لكنه مش معرّف إنه أول مستوى اتصال.", "type": "TF"}, {"q": "______ is the \"active process of becoming aware of and making choices toward a healthy and fulfilling life.\"", "opts": ["Health promotion", "Wellness", "Health", "Optimal health"], "ans": 1, "exp": "Wellness is an active process: the book defines it as moving toward integration of human functioning and maximization of human potential, with self-responsibility among its components (Book pp.117-118). Health promotion is the assisting/enabling process directed at well-being and lifestyle change (Book p.118).\n@@AR@@\nالـWellness عملية نشطة: الكتاب يعرّفها بالتحرك نحو تكامل الأداء الإنساني وتعظيم الإمكانات، ومن مكوناتها Self-responsibility (الكتاب ص117-118). أما Health promotion فعملية المساعدة والتمكين الموجهة للرفاه وتغيير Lifestyle (الكتاب ص118).", "type": "MCQ"}, {"q": "One of the most dangerous barriers to health promotion is:", "opts": ["Stress management", "Diet and exercise", "Cultural and spiritual influences", "Individual capacity"], "ans": 2, "exp": "Culture barriers, including differences in beliefs, practices and language, affect access to health care, as the doctor explained; the other options are health-promoting behaviors or capacities, not barriers. Note: the book's challenge list (p.120) does not rank barriers, so 'most dangerous' is the bank's wording.\n@@AR@@\nالـCulture barriers، ومنها اختلاف Beliefs وPractice وLanguage، بتأثر على Access للرعاية الصحية كما شرحت الدكتورة؛ وبقية الاختيارات سلوكيات أو قدرات معززة للصحة مش عوائق. تنبيه: قائمة تحديات الكتاب ص120 لا ترتب العوائق، فكلمة «الأخطر» من صياغة البنك.", "type": "MCQ"}, {"q": "Health care includes health maintenance and health promotion activities at which level of prevention?", "opts": ["Primary", "Secondary", "Tertiary", "Rehabilitation"], "ans": 0, "exp": "Health promotion is the first step of primary prevention in Leavell and Clark's five steps, and primary prevention precedes disease (Book pp.120-121). Secondary is early diagnosis and prompt treatment, and rehabilitation belongs to tertiary prevention (Book p.122).\n@@AR@@\nالـHealth promotion أول خطوة في Primary prevention ضمن خطوات Leavell and Clark الخمس، والـPrimary prevention بيسبق المرض (الكتاب ص120-121). أما Secondary فهو Early diagnosis and prompt treatment، والـRehabilitation من Tertiary prevention (الكتاب ص122).", "type": "MCQ"}, {"q": "Health promotion includes all purposive activities that are designed to improve personal and public health.", "opts": ["True", "False"], "ans": 0, "exp": "True. The book defines health promotion as assisting persons to enhance well-being and maximize human potential, enabling people to increase control over and improve their health, and empowering individuals and communities toward better health (Book p.118).\n@@AR@@\nصح. الكتاب يعرّف Health promotion إنه مساعدة الشخص يعزز Well-being ويعظّم Human potential، وتمكين الناس يزودوا سيطرتهم على صحتهم ويحسنوها، وتمكين الأفراد والمجتمعات نحو صحة أفضل (الكتاب ص118).", "type": "TF"}, {"q": "Empowerment approach to health promotion includes counseling to identify health needs and make informed health decisions.", "opts": ["True", "False"], "ans": 0, "exp": "True. Empowerment is a way of working to enable people to gain greater control over decisions and actions affecting their health (Book p.118), and the doctor explained empowering people to take the decision for their own health status themselves.\n@@AR@@\nصح. الـEmpowerment طريقة شغل لتمكين الناس يكتسبوا سيطرة أكبر على القرارات والأفعال المؤثرة على صحتهم (الكتاب ص118)، والدكتورة شرحت إن الشخص يبقى قادر ياخد قرار حالته الصحية بنفسه.", "type": "TF"}];
+let score=0,answered=0;
+const app=document.getElementById('app');
+DATA.forEach((q,qi)=>{
+  const card=document.createElement('div');card.className='q';
+  const h=document.createElement('h3');
+  h.innerHTML='<span class="tag">'+(qi+1)+' · '+(q.type==='TF'?'صح / غلط':'اختيار من متعدد')+'</span><br>';
+  h.appendChild(document.createTextNode(q.q));card.appendChild(h);
+  const exp=document.createElement('div');exp.className='exp';
+  q.opts.forEach((o,oi)=>{
+    const b=document.createElement('button');b.className='opt';b.textContent='ABCD'[oi]+'. '+o;
+    b.onclick=()=>{
+      card.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+      card.querySelectorAll('.opt')[q.ans].classList.add('right');
+      if(oi===q.ans)score++;else b.classList.add('wrong');
+      answered++;
+      exp.textContent='';var _ep=q.exp.split('\n@@AR@@\n');var _en=document.createElement('span');_en.className='exp-en';_en.textContent=(oi===q.ans?'صح ✓ ':'غلط ✗ الإجابة الصح: '+'ABCD'[q.ans]+'. ')+_ep[0];exp.appendChild(_en);if(_ep[1]){var _ar=document.createElement('span');_ar.className='exp-ar';_ar.textContent=_ep.slice(1).join('\n@@AR@@\n');exp.appendChild(_ar);}
+      exp.classList.add('show');
+      document.getElementById('score').firstChild.textContent='النتيجة: '+score+' / '+DATA.length+' — جاوبت '+answered+' من '+DATA.length;
+      document.getElementById('barfill').style.width=(answered/DATA.length*100)+'%';
+    };
+    card.appendChild(b);
+  });
+  card.appendChild(exp);app.appendChild(card);
+});
+</script></body></html>
